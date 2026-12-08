@@ -121,7 +121,15 @@ function App() {
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">V</span><span>Vishal</span></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {navItems.map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+           {navItems.map(item => (
+  <a
+    key={item}
+    href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
+    onClick={closeMenu}
+  >
+    {item}
+  </a>
+))}
         </nav>
         <div className="nav-actions">
           <button className="theme-toggle" aria-label="Toggle colour theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
